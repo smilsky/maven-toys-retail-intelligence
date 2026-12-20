@@ -50,7 +50,7 @@ The solution separates raw source data from the analytical database, ensuring re
 
 The analytical model consists of two fact tables and three shared dimension tables.
 
-![Semantic Model](screenshots/semantic_model.png)
+![Semantic Model](screenshots/semantic_model.PNG)
 
 ## Dashboard Overview
 
