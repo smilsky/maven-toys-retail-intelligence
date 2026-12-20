@@ -2,6 +2,8 @@
 
 An end-to-end business intelligence solution for analyzing retail sales performance, profitability, commercial growth drivers and inventory optimization across a fictional Mexican toy retail chain.
 
+[![Download Power BI Report](https://img.shields.io/badge/Download-Power%20BI%20Report-F2C811?logo=powerbi&logoColor=black)](https://github.com/smilsky/maven-toys-retail-intelligence/releases/latest)
+
 ## Project Overview
 
 The project transforms raw transactional and inventory data into an interactive analytical solution, covering the entire BI development lifecycle — from data ingestion and validation to dimensional modeling, analytical measure development and dashboard design.
