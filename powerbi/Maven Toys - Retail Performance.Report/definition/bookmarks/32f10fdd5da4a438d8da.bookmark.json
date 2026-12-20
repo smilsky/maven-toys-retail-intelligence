@@ -236,7 +236,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Replenishment Target 2"
+                          "Entity": "Replenishment Target"
                         }
                       },
                       "Property": "Replenishment Target"
@@ -259,7 +259,7 @@
                             "From": [
                               {
                                 "Name": "r",
-                                "Entity": "Replenishment Target 2",
+                                "Entity": "Replenishment Target",
                                 "Type": 0
                               }
                             ],
@@ -320,7 +320,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Replenishment Target 2"
+                          "Entity": "Replenishment Target"
                         }
                       },
                       "Property": "Replenishment Target"

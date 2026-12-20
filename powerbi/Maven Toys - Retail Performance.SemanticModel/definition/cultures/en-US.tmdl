@@ -8611,203 +8611,6 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "replenishment_target": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Replenishment Target"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "replenishment target": {
-			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "target": {
-			            "State": "Generated",
-			            "Weight": 0.97
-			          }
-			        },
-			        {
-			          "replenishment focus": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.727
-			          }
-			        },
-			        {
-			          "replenishment goal": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.727
-			          }
-			        },
-			        {
-			          "replenishment objective": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.727
-			          }
-			        },
-			        {
-			          "focus": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.714
-			          }
-			        },
-			        {
-			          "goal": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.714
-			          }
-			        },
-			        {
-			          "objective": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.714
-			          }
-			        }
-			      ]
-			    },
-			    "replenishment_target.value": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Replenishment Target",
-			          "ConceptualProperty": "Value"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "value": {
-			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "assessment": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.491
-			          }
-			        },
-			        {
-			          "worth": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
-			          "charge": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
-			          "rate": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.476
-			          }
-			        },
-			        {
-			          "importance": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.466
-			          }
-			        },
-			        {
-			          "significance": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.466
-			          }
-			        },
-			        {
-			          "usefulness": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.466
-			          }
-			        },
-			        {
-			          "consequence": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.466
-			          }
-			        },
-			        {
-			          "use": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.452
-			          }
-			        },
-			        {
-			          "meaning": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.452
-			          }
-			        }
-			      ]
-			    },
 			    "inventory_health": {
 			      "Definition": {
 			        "Binding": {
@@ -10825,7 +10628,7 @@ cultureInfo en-US
 			    "replenishment_target_2": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "Replenishment Target 2"
+			          "ConceptualEntity": "Replenishment Target"
 			        }
 			      },
 			      "State": "Generated",
@@ -10906,7 +10709,7 @@ cultureInfo en-US
 			    "replenishment_target_2.replenishment_target": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "Replenishment Target 2",
+			          "ConceptualEntity": "Replenishment Target",
 			          "ConceptualProperty": "Replenishment Target"
 			        }
 			      },
@@ -10988,7 +10791,7 @@ cultureInfo en-US
 			    "replenishment_target_2.replenishment_target_value": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "Replenishment Target 2",
+			          "ConceptualEntity": "Replenishment Target",
 			          "ConceptualProperty": "Replenishment Target Value"
 			        }
 			      },
@@ -11626,7 +11429,7 @@ cultureInfo en-US
 			    },
 			    "replenishment_target_2_has_replenishment_target_value": {
 			      "Binding": {
-			        "ConceptualEntity": "Replenishment Target 2"
+			        "ConceptualEntity": "Replenishment Target"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -11659,7 +11462,7 @@ cultureInfo en-US
 			    },
 			    "replenishment_target_2_has_replenishment_target": {
 			      "Binding": {
-			        "ConceptualEntity": "Replenishment Target 2"
+			        "ConceptualEntity": "Replenishment Target"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -12446,39 +12249,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "inventory_health_have_statuses"
-			        }
-			      ]
-			    },
-			    "replenishment_target_has_value": {
-			      "Binding": {
-			        "ConceptualEntity": "Replenishment Target"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "replenishment_target": {
-			          "Target": {
-			            "Entity": "replenishment_target"
-			          }
-			        },
-			        "replenishment_target.value": {
-			          "Target": {
-			            "Entity": "replenishment_target.value"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "replenishment_target"
-			            },
-			            "Object": {
-			              "Role": "replenishment_target.value"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "replenishment_targets_have_values"
 			        }
 			      ]
 			    },
@@ -13408,7 +13178,7 @@ cultureInfo en-US
 			    },
 			    "replenishment_target_2_has_entity__measure_recommended_replenishment_units": {
 			      "Binding": {
-			        "ConceptualEntity": "Replenishment Target 2"
+			        "ConceptualEntity": "Replenishment Target"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -13441,7 +13211,7 @@ cultureInfo en-US
 			    },
 			    "replenishment_target_2_has_entity__measure_target_days_of_supply": {
 			      "Binding": {
-			        "ConceptualEntity": "Replenishment Target 2"
+			        "ConceptualEntity": "Replenishment Target"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -17263,7 +17033,7 @@ cultureInfo en-US
 			    },
 			    "replenishment_target_2_has_entity__measure_recommended_replenishment_units_reference": {
 			      "Binding": {
-			        "ConceptualEntity": "Replenishment Target 2"
+			        "ConceptualEntity": "Replenishment Target"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -17428,7 +17198,7 @@ cultureInfo en-US
 			    },
 			    "replenishment_target_2_has_entity__measure_recommended_replenishment_units_tooltip": {
 			      "Binding": {
-			        "ConceptualEntity": "Replenishment Target 2"
+			        "ConceptualEntity": "Replenishment Target"
 			      },
 			      "State": "Generated",
 			      "Roles": {

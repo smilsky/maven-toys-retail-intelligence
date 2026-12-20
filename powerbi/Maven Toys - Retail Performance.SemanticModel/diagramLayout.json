@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 867.20001220703125,
-        "y": 248.80000305175781
+        "x": 0,
+        "y": 0
       },
       "nodes": [
         {
@@ -16,7 +16,7 @@
           "nodeIndex": "dim_store",
           "nodeLineageTag": "adea1ff0-d488-4f84-ad95-4a2e0fda2a50",
           "size": {
-            "height": 200,
+            "height": 236.06557377049182,
             "width": 175
           },
           "zIndex": 4
@@ -42,7 +42,7 @@
           "nodeIndex": "fact_sales",
           "nodeLineageTag": "56ae8a08-801e-4351-aae1-2147bbc134aa",
           "size": {
-            "height": 200,
+            "height": 231.14754098360658,
             "width": 161
           },
           "zIndex": 2
@@ -55,7 +55,7 @@
           "nodeIndex": "dim_product",
           "nodeLineageTag": "93d56601-4268-4e5d-9945-91cb8d6322ad",
           "size": {
-            "height": 200,
+            "height": 227.86885245901641,
             "width": 194
           },
           "zIndex": 1
@@ -68,7 +68,7 @@
           "nodeIndex": "dim_date",
           "nodeLineageTag": "c04d7c80-fc46-4eb6-9ae8-e18ee7b5a68f",
           "size": {
-            "height": 373,
+            "height": 392.672131147541,
             "width": 170
           },
           "zIndex": 0
@@ -87,56 +87,45 @@
         },
         {
           "location": {
-            "x": 1127.6284302759364,
-            "y": 344.19408895563379
+            "x": 867.31695486610033,
+            "y": 586.817039775306
+          },
+          "nodeIndex": "Inventory Health",
+          "nodeLineageTag": "7390bb68-4b36-400b-bd3f-83bf42e0463a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1129.9562991283954,
+            "y": 586.817039775306
+          },
+          "nodeIndex": "Revenue Bridge",
+          "nodeLineageTag": "bd70f461-5148-439e-95b3-aefa20b5150e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1133.5792499480674,
+            "y": 346.94818731628942
           },
           "nodeIndex": "Replenishment Target",
           "size": {
-            "height": 200,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1388.6284302759364,
-            "y": 344.19408895563379
-          },
-          "nodeIndex": "Inventory Health",
-          "size": {
-            "height": 200,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1649.6284302759364,
-            "y": 344.19408895563379
-          },
-          "nodeIndex": "Revenue Bridge",
-          "size": {
-            "height": 200,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1910.6284302759364,
-            "y": 332.19408895563379
-          },
-          "nodeIndex": "Replenishment Target 2",
-          "nodeLineageTag": "b5b970b0-94f9-4e01-8138-d3e035bcc011",
-          "size": {
-            "height": 224,
+            "height": 196.13114754098365,
             "width": 234
           },
           "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 64,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7b9931908a9612a7e48d",
   "position": {
-    "x": 1096.9613824104615,
-    "y": 100.13135234536911,
+    "x": 1147.6841577779369,
+    "y": 100.33645930274179,
     "z": 7000,
     "height": 99.922240687941212,
     "width": 426.23080793449924,
@@ -20,7 +20,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Replenishment Target 2"
+                      "Entity": "Replenishment Target"
                     }
                   },
                   "Property": "Replenishment Target"
@@ -64,7 +64,7 @@
                 "From": [
                   {
                     "Name": "r",
-                    "Entity": "Replenishment Target 2",
+                    "Entity": "Replenishment Target",
                     "Type": 0
                   }
                 ],

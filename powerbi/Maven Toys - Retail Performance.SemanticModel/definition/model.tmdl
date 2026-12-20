@@ -19,10 +19,9 @@ ref table dim_store
 ref table fact_inventory
 ref table fact_sales
 ref table _Measures
-ref table 'Replenishment Target'
 ref table 'Inventory Health'
 ref table 'Revenue Bridge'
-ref table 'Replenishment Target 2'
+ref table 'Replenishment Target'
 
 ref cultureInfo en-US
 

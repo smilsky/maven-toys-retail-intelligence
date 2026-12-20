@@ -631,7 +631,7 @@ table _Measures
 	measure 'Target Days of Supply' =
 			
 			SELECTEDVALUE(
-			    'Replenishment Target 2'[Replenishment Target],
+			    'Replenishment Target'[Replenishment Target],
 			    30
 			)
 		formatString: 0
