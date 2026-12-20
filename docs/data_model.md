@@ -35,7 +35,7 @@ The analytical database follows a dimensional modeling approach based on two fac
 
 This architecture is also known as a fact constellation, where multiple fact tables share conformed dimensions.
 
-![Power BI Semantic Model](../screenshots/semantic_model.png)
+![Power BI Semantic Model](../screenshots/semantic_model.PNG)
 
 ### Fact Tables
 
