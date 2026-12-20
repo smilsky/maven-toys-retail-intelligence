@@ -143,7 +143,6 @@ Revenue and profitability calculations use catalog-level product prices and cost
 
 ```text
 maven-toys-retail-intelligence/
-├── data/          # Dataset information
 ├── sql/           # SQL development and validation scripts
 ├── powerbi/       # Power BI project and custom theme
 ├── docs/          # Technical and analytical documentation
