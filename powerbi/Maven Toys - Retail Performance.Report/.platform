@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Maven Toys - Retail Performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "66cb7ee5-cd02-45c3-9782-d1391f7e2f09"
+  }
+}

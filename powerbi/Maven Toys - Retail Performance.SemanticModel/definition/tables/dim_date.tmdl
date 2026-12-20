@@ -1,0 +1,147 @@
+table dim_date
+	lineageTag: c04d7c80-fc46-4eb6-9ae8-e18ee7b5a68f
+	dataCategory: Time
+
+	column calendar_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 562c0e3f-1b7b-4b24-a1c3-940a2c47da74
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b5cb3eab-33d3-4e02-97f6-627b8f7309ad
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c08341b-636d-40a5-9589-62236b9d7a2c
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: aa30a519-bc37-455c-a650-abc5e4296e22
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 3857bee9-b89e-4659-8423-2bf3708cec1f
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column yearmonth
+		dataType: string
+		lineageTag: faa0caea-84ec-4d16-b9da-c92c60b4d8fa
+		summarizeBy: none
+		sourceColumn: yearmonth
+		sortByColumn: yearmonth_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column yearmonth_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3dbfbe06-1257-40e9-95cb-1ecab6002bc4
+		summarizeBy: sum
+		sourceColumn: yearmonth_sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: b34a3f77-a066-49d7-9084-31222a1e1bef
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: d6db7305-141a-4493-b74a-25a24910f725
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 530ffe51-79da-4185-b9e6-f05faf386edf
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 829026e4-091e-4438-9e7b-4f84ac11947b
+		summarizeBy: sum
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start' =
+			
+			DATE(
+			    dim_date[year],
+			    dim_date[month],
+			    1
+			)
+		formatString: mmm yyyy
+		lineageTag: 3d331aeb-fc07-456d-8c13-6724112797c0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "maven_toys_analytics", [ReturnSingleDatabase=true]),
+				    maven_toys_analytics_dim_date = Source{[Schema="maven_toys_analytics",Item="dim_date"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(maven_toys_analytics_dim_date,{"maven_toys_analytics.fact_sales"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"year", Int64.Type}, {"quarter", Int64.Type}, {"month", Int64.Type}, {"day_of_month", Int64.Type}, {"day_of_week", Int64.Type}, {"is_weekend", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

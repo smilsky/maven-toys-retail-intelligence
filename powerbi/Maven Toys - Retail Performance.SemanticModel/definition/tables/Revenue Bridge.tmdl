@@ -1,0 +1,38 @@
+table 'Revenue Bridge'
+	lineageTag: bd70f461-5148-439e-95b3-aefa20b5150e
+
+	column Component
+		lineageTag: 0d90917a-8c1f-4074-8f81-bc8af2674f6e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Component]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 4af439ae-b1f4-484b-9c9b-1673875f523d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Revenue Bridge' = calculated
+		mode: import
+		source =
+				
+				DATATABLE
+				    (
+				    "Component", STRING,
+				    "Sort Order", INTEGER,
+				        {
+				        {"Prior Year Revenue", 1},
+				        {"Volume Effect", 2},
+				        {"Product Mix Effect", 3}
+				        }
+				    )
+
+	annotation PBI_Id = 3e79ca7252ec47c7b11fe0efc881c57f
+

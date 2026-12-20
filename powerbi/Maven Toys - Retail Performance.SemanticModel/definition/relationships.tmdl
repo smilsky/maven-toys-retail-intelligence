@@ -1,0 +1,30 @@
+relationship a3d1d8aa-96c7-453e-bc64-ef71aed7b3eb
+	fromColumn: fact_inventory.product_id
+	toColumn: dim_product.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship f9581f85-830f-4307-8203-c4d51de9a6a6
+	fromColumn: fact_inventory.store_id
+	toColumn: dim_store.store_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship f49726c8-1fe3-4263-aa7a-b676c5d9f3fb
+	fromColumn: fact_sales.sale_date
+	toColumn: dim_date.calendar_date
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4a48b58e-c8db-4926-892e-a9217dfcb031
+	fromColumn: fact_sales.product_id
+	toColumn: dim_product.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship e3d574a9-d554-48af-bcb1-8d8440c8aad0
+	fromColumn: fact_sales.store_id
+	toColumn: dim_store.store_id
+
+	annotation PBI_IsFromSource = FS
+

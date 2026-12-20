@@ -1,0 +1,78 @@
+table dim_store
+	lineageTag: adea1ff0-d488-4f84-ad95-4a2e0fda2a50
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eeb9a1c7-b0e7-44dc-806c-8b0f8c66462a
+		summarizeBy: none
+		sourceColumn: store_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 65ac4e16-43f6-4ada-8dac-92b256bdf888
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_city
+		dataType: string
+		lineageTag: 8afa5eb4-de2e-4f6a-85cc-57ecfbf0de79
+		summarizeBy: none
+		sourceColumn: store_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_location
+		dataType: string
+		lineageTag: 4f383a4e-9e61-423f-a1d7-25eaac7fe2d0
+		summarizeBy: none
+		sourceColumn: store_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_open_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d2d7f9dc-a2aa-4ffb-aab2-fd0f5eab306a
+		summarizeBy: none
+		sourceColumn: store_open_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Store Short Name' =
+			
+			SUBSTITUTE(
+			    dim_store[store_name],
+			    "Maven Toys ",
+			    ""
+			)
+		lineageTag: 9d431ad4-5ba6-4dc2-bb2f-e54f9c1810af
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_store = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "maven_toys_analytics", [ReturnSingleDatabase=true]),
+				    maven_toys_analytics_dim_store = Source{[Schema="maven_toys_analytics",Item="dim_store"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(maven_toys_analytics_dim_store,{"maven_toys_analytics.fact_inventory", "maven_toys_analytics.fact_sales"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

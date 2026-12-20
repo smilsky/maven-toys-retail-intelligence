@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "13bb8f5e0392a1488122",
+  "displayName": "TOOLTIP: product profitability",
+  "displayOption": "FitToPage",
+  "height": 200,
+  "width": 270,
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

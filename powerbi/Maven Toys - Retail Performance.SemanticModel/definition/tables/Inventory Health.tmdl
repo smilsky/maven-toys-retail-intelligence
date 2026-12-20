@@ -1,0 +1,41 @@
+table 'Inventory Health'
+	lineageTag: 7390bb68-4b36-400b-bd3f-83bf42e0463a
+
+	column Status
+		lineageTag: 88ae9335-7499-4b06-b313-406628a5bed8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 65cb160f-869f-436a-ad09-ee40a7dd69b7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Inventory Health' = calculated
+		mode: import
+		source =
+				
+				DATATABLE
+				    (
+				    "Status", STRING,
+				    "Sort Order", INTEGER,
+				        {
+				        {"Stockout", 1},
+				        {"Low stock", 2},
+				        {"Healthy", 3},
+				        {"Excess stock", 4},
+				        {"No recent demand", 5},
+				        {"Inactive", 6}
+				        }
+				    )
+
+	annotation PBI_Id = bdd0e06594a94d8e92f8398b8ccbc158
+

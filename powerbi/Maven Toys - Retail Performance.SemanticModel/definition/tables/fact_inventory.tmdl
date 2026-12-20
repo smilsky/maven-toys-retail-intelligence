@@ -1,0 +1,52 @@
+table fact_inventory
+	lineageTag: 9c91db63-9059-4023-9008-74d6fcacb32b
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 836243ec-0c8f-48ff-8d8d-a79f399a602e
+		summarizeBy: none
+		sourceColumn: store_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: de6069d3-4063-4ee3-8711-e071f24296d1
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_on_hand
+		dataType: int64
+		formatString: 0
+		lineageTag: 4354ee1b-55f6-4342-8038-1aef27530918
+		summarizeBy: sum
+		sourceColumn: stock_on_hand
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_inventory = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "maven_toys_analytics", [ReturnSingleDatabase=true]),
+				    maven_toys_analytics_fact_inventory = Source{[Schema="maven_toys_analytics",Item="fact_inventory"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(maven_toys_analytics_fact_inventory,{"maven_toys_analytics.dim_product", "maven_toys_analytics.dim_store"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,20 @@
+table 'Replenishment Target'
+	lineageTag: 317bb56e-3409-498a-a617-f497592645d1
+
+	column Value
+		formatString: 0
+		lineageTag: ad86e2f6-585a-41a5-904f-f5482505c9c4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Replenishment Target' = calculated
+		mode: import
+		source =
+				
+				GENERATESERIES(14, 60, 1)
+
+	annotation PBI_Id = 1852e6831af440e0a620cbac887194f6
+

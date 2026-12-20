@@ -1,0 +1,904 @@
+table _Measures
+	lineageTag: ec759598-789c-461a-a0f7-be4b0ff3b4f3
+
+	measure 'Total Revenue' =
+			
+			SUMX
+			    (
+			    fact_sales,
+			    fact_sales[units] * RELATED(dim_product[product_price])
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 01 Sales
+		lineageTag: 2e28a424-826e-4d9d-bcba-6a264d5ea3d9
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Units Sold' =
+			
+			SUM(fact_sales[units])
+		formatString: #,0
+		displayFolder: 01 Sales
+		lineageTag: 5d81277c-1bda-46dc-b63c-3b1f7cc90144
+
+	measure 'Total Sales Records' =
+			
+			COUNTROWS(fact_sales)
+		formatString: #,0
+		displayFolder: 01 Sales
+		lineageTag: 9a638b5b-1b1c-4c97-bb7a-ec8e2fcd6c78
+
+	measure 'Average Selling Price' =
+			
+			DIVIDE
+			    (
+			    [Total Revenue],
+			    [Total Units Sold]
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 01 Sales
+		lineageTag: 5cb83aa9-9c77-4d4b-a5fd-64618909a3fa
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Active Stores' =
+			
+			DISTINCTCOUNT(fact_sales[store_id])
+		formatString: #,0
+		displayFolder: 01 Sales
+		lineageTag: cacf8364-53fb-45ce-87a2-8ccec85be3ee
+
+	measure 'Active Products' =
+			
+			DISTINCTCOUNT(fact_sales[product_id])
+		formatString: #,0
+		displayFolder: 01 Sales
+		lineageTag: b49f613d-d6d3-4134-8c85-2d11243f2dd8
+
+	measure 'Total COGS' =
+			
+			SUMX
+			    (
+			    fact_sales,
+			    fact_sales[units] * RELATED(dim_product[product_cost])
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 02 Profitability
+		lineageTag: 78bb54b7-5823-414b-82ba-91706af31bd2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' =
+			
+			[Total Revenue] - [Total COGS]
+		formatString: $#,##0.00;-$#,##0.00;$0.00
+		displayFolder: 02 Profitability
+		lineageTag: 60b34114-7808-41b4-a9ea-f9bf4a80e157
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Gross Margin %' =
+			
+			DIVIDE
+			    (
+			    [Gross Profit],
+			    [Total Revenue]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Profitability
+		lineageTag: 9cf3d1d0-16c7-4eb2-bdb9-e152ca58ddc4
+
+	measure 'Gross Profit per Unit' =
+			
+			DIVIDE
+			    (
+			    [Gross Profit],
+			    [Total Units Sold]
+			    )
+		formatString: $#,##0.00;-$#,##0.00;$0.00
+		displayFolder: 02 Profitability
+		lineageTag: d56398c0-f07b-4245-a64b-84114bdbe6d1
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'First Sales Date' =
+			
+			CALCULATE
+			    (
+			    MIN(fact_sales[sale_date]),
+			    REMOVEFILTERS()
+			    )
+		formatString: yyyy-mm-dd
+		displayFolder: 03 Time Intelligence
+		lineageTag: 8438305a-116e-4e51-a7c9-3396bac35bd9
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Last Sales Date' =
+			
+			CALCULATE
+			    (
+			    MAX(fact_sales[sale_date]),
+			    REMOVEFILTERS()
+			    )
+		formatString: yyyy-mm-dd
+		displayFolder: 03 Time Intelligence
+		lineageTag: 7ffd2365-2cfe-461b-ad97-612181526167
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Revenue Comparable Period' =
+			
+			VAR ComparableStart = EDATE([First Sales Date], 12)
+			VAR DataEnd = [Last Sales Date]
+			RETURN
+			    CALCULATE
+			        (
+			        [Total Revenue],
+			        KEEPFILTERS(dim_date[calendar_date] >= ComparableStart),
+			        KEEPFILTERS(dim_date[calendar_date] <= DataEnd)
+			        )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 03 Time Intelligence
+		lineageTag: 5257b8a9-e51c-4971-8585-13338c26711a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue Prior Year' =
+			
+			VAR ComparableStart = EDATE([First Sales Date], 12)
+			VAR DataEnd = [Last Sales Date]
+			
+			VAR ComparableDates =
+			    FILTER
+			        (
+			        VALUES(dim_date[calendar_date]),
+			        dim_date[calendar_date] >= ComparableStart
+			        && dim_date[calendar_date] <= DataEnd
+			        )
+			
+			VAR PriorDates =
+			    SELECTCOLUMNS
+			        (
+			        ComparableDates,
+			        "PriorDate", EDATE(dim_date[calendar_date], -12)
+			        )
+			
+			RETURN
+			    CALCULATE
+			        (
+			        [Total Revenue],
+			        REMOVEFILTERS(dim_date),
+			        TREATAS(PriorDates, dim_date[calendar_date])
+			        )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 03 Time Intelligence
+		lineageTag: 0f3d47c3-f0a4-4d3e-a17a-622bda97691f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue YoY Change' =
+			
+			VAR PreviousRevenue = [Revenue Prior Year]
+			RETURN
+			    IF(NOT ISBLANK(PreviousRevenue), [Revenue Comparable Period] - PreviousRevenue)
+		formatString: $#,##0.00;-$#,##0.00;$0.00
+		displayFolder: 03 Time Intelligence
+		lineageTag: c00f642a-4b6e-49c5-9484-f7576d9e5946
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Revenue YoY %' =
+			
+			DIVIDE([Revenue YoY Change], [Revenue Prior Year])
+		displayFolder: 03 Time Intelligence
+		lineageTag: c4639341-3e76-4933-9215-aa2ef2cb4651
+
+		formatStringDefinition = "+0.00%;-0.00%;0.00%"
+
+	measure 'Revenue Prior Month' =
+			
+			VAR MonthEnd = EOMONTH(MAX(dim_date[calendar_date]), 0)
+			
+			VAR PriorMonthStart = EOMONTH(MonthEnd, -2) + 1
+			
+			VAR PriorMonthEnd = EOMONTH(MonthEnd, -1)
+			
+			VAR IsCompleteMonth =
+			    HASONEVALUE(dim_date[yearmonth])
+			    && COUNTROWS(VALUES(dim_date[calendar_date])) = DAY(MonthEnd)
+			    && MonthEnd <= [Last Sales Date]
+			    && PriorMonthStart >= [First Sales Date]
+			
+			RETURN
+			    IF
+			        (
+			        IsCompleteMonth,
+			        CALCULATE
+			            (
+			            [Total Revenue],
+			            FILTER(ALL(dim_date), dim_date[calendar_date] >= PriorMonthStart && dim_date[calendar_date] <= PriorMonthEnd)
+			            )
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 03 Time Intelligence
+		lineageTag: 0caaa785-f7de-45a2-a2a1-e0905104b62b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue MoM %' =
+			
+			VAR PreviousRevenue = [Revenue Prior Month]
+			RETURN
+			    IF
+			        (
+			        NOT ISBLANK(PreviousRevenue),
+			        DIVIDE([Total Revenue] - PreviousRevenue, PreviousRevenue)
+			        )
+		displayFolder: 03 Time Intelligence
+		lineageTag: 9bfd8f52-140e-4256-9fa7-dd02dfd0d16a
+
+		formatStringDefinition = "+0.00%;-0.00%;0.00%"
+
+	measure 'Revenue YTD' =
+			
+			VAR DataEnd = [Last Sales Date]
+			
+			VAR AsOfDate =
+			    CALCULATE
+			        (
+			        MAX(dim_date[calendar_date]),
+			        KEEPFILTERS(dim_date[calendar_date] <= DataEnd)
+			        )
+			
+			RETURN
+			    IF
+			        (
+			        NOT ISBLANK(AsOfDate),
+			        CALCULATE
+			            (
+			            [Total Revenue],
+			            FILTER(ALL(dim_date), dim_date[calendar_date] >= DATE(YEAR(AsOfDate), 1, 1) && dim_date[calendar_date] <= AsOfDate)
+			            )
+			        )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 03 Time Intelligence
+		lineageTag: 44f0b7b9-b480-4d7f-9619-022a160fde8a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue Rolling 3M Average' =
+			
+			VAR DataEnd = [Last Sales Date]
+			
+			VAR SelectedDate =
+			    CALCULATE
+			        (
+			        MAX(dim_date[calendar_date]),
+			        KEEPFILTERS(dim_date[calendar_date] <= DataEnd)
+			        )
+			
+			VAR PeriodEnd =
+			    IF
+			        (
+			        SelectedDate = EOMONTH(SelectedDate, 0),
+			        SelectedDate,
+			        EOMONTH(SelectedDate, -1)
+			        )
+			
+			VAR PeriodStart =
+			    EOMONTH(PeriodEnd, -3) + 1
+			
+			RETURN
+			    IF(
+			        NOT ISBLANK(SelectedDate) && PeriodStart >= [First Sales Date],
+			        DIVIDE
+			            (
+			            CALCULATE
+			                (
+			                [Total Revenue],
+			                FILTER(ALL(dim_date), dim_date[calendar_date] >= PeriodStart && dim_date[calendar_date] <= PeriodEnd)
+			                ),
+			            3
+			            )
+			        )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 03 Time Intelligence
+		lineageTag: 1d037749-2f38-4191-88f4-b6b8e7e1adb9
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue per Store' =
+			
+			DIVIDE
+			    (
+			    [Total Revenue],
+			    [Active Stores]
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 04 Commercial Performance
+		lineageTag: a99bdf68-e63e-4696-9a95-3f50d0a64e7b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit per Store' =
+			
+			DIVIDE
+			    (
+			    [Gross Profit],
+			    [Active Stores]
+			    )
+		formatString: $#,##0.00;-$#,##0.00;$0.00
+		displayFolder: 04 Commercial Performance
+		lineageTag: 71b2e735-3669-4b1c-9b83-a41e060d7626
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Units Sold per Store' =
+			
+			DIVIDE
+			    (
+			    [Total Units Sold],
+			    [Active Stores]
+			    )
+		formatString: #,0
+		displayFolder: 04 Commercial Performance
+		lineageTag: b956ccd6-3b3b-4768-8353-556a74c9ca91
+
+	measure 'Product Revenue Contribution %' =
+			
+			DIVIDE
+			    (
+			    [Total Revenue],
+			    CALCULATE([Total Revenue], ALLSELECTED(dim_product))
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Commercial Performance
+		lineageTag: 284e67e9-adf2-4d4c-bfca-33b43b6c1b38
+
+	measure 'Product Profit Contribution %' =
+			
+			DIVIDE
+			    (
+			    [Gross Profit],
+			    CALCULATE([Gross Profit], ALLSELECTED(dim_product))
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 Commercial Performance
+		lineageTag: 7449cae7-e58e-46ae-817b-dfb2327ef182
+
+	measure 'Store Revenue Contribution %' =
+			
+			DIVIDE
+			    (
+			    [Total Revenue],
+			    CALCULATE([Total Revenue], ALLSELECTED(dim_store))
+			    )
+		displayFolder: 04 Commercial Performance
+		lineageTag: f11b4b2e-88c2-4036-be8d-10a9a7efef62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Store Revenue Rank' =
+			
+			IF
+			    (
+			    ISINSCOPE(dim_store[store_name]) && NOT ISBLANK([Total Revenue]),
+			    RANKX
+			        (
+			        FILTER(ALLSELECTED(dim_store[store_name]), NOT ISBLANK([Total Revenue])),
+			        [Total Revenue],
+			        ,
+			        DESC,
+			        DENSE
+			        )
+			)
+		formatString: 0
+		displayFolder: 04 Commercial Performance
+		lineageTag: 475c63c2-6d21-4e35-93e5-80299974358e
+
+	measure 'Product Revenue Rank' =
+			
+			IF
+			    (
+			    ISINSCOPE(dim_product[product_name]) && NOT ISBLANK([Total Revenue]),
+			    RANKX
+			        (
+			        FILTER(ALLSELECTED(dim_product[product_name]), NOT ISBLANK([Total Revenue])),
+			        [Total Revenue],
+			        ,
+			        DESC,
+			        DENSE
+			        )
+			)
+		formatString: 0
+		displayFolder: 04 Commercial Performance
+		lineageTag: f6f1f3c0-aa80-4f33-9793-28cf0029a596
+
+	measure 'Units Sold Comparable Period' =
+			
+			VAR ComparableStart = EDATE([First Sales Date], 12)
+			VAR DataEnd = [Last Sales Date]
+			
+			RETURN
+			    CALCULATE
+			        (
+			        [Total Units Sold],
+			        KEEPFILTERS(dim_date[calendar_date] >= ComparableStart),
+			        KEEPFILTERS(dim_date[calendar_date] <= DataEnd)
+			        )
+		formatString: 0
+		displayFolder: 04 Commercial Performance
+		lineageTag: fd746f9f-5d68-422d-8cc0-cccc15e173fb
+
+	measure 'Units Sold Prior Year' =
+			
+			VAR ComparableStart = EDATE([First Sales Date], 12)
+			VAR DataEnd = [Last Sales Date]
+			
+			VAR ComparableDates =
+			    FILTER
+			        (
+			        VALUES(dim_date[calendar_date]),
+			        dim_date[calendar_date] >= ComparableStart && dim_date[calendar_date] <= DataEnd
+			        )
+			
+			VAR PriorDates =
+			    SELECTCOLUMNS(ComparableDates, "PriorDate", EDATE(dim_date[calendar_date], -12))
+			
+			RETURN
+			    CALCULATE
+			        (
+			        [Total Units Sold],
+			        REMOVEFILTERS(dim_date),
+			        TREATAS(PriorDates, dim_date[calendar_date])
+			        )
+		formatString: #,0
+		displayFolder: 04 Commercial Performance
+		lineageTag: 752a26cd-e9eb-4ee7-bc66-74d79bdda819
+
+	measure 'ASP Comparable Period' =
+			
+			DIVIDE
+			    (
+			    [Revenue Comparable Period],
+			    [Units Sold Comparable Period]
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 04 Commercial Performance
+		lineageTag: cbc8d2b9-94f0-4a4f-a1b2-ec0cdf3d5013
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'ASP Prior Year' =
+			
+			DIVIDE
+			    (
+			    [Revenue Prior Year],
+			    [Units Sold Prior Year]
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 04 Commercial Performance
+		lineageTag: b74f8303-4b9b-492f-821d-6334f0d1a3e1
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue Volume Effect' =
+			
+			VAR CurrentUnits = [Units Sold Comparable Period]
+			VAR PriorUnits = [Units Sold Prior Year]
+			VAR PriorASP = [ASP Prior Year]
+			
+			RETURN
+			    IF(PriorUnits > 0, (COALESCE(CurrentUnits, 0) - PriorUnits) * PriorASP)
+		formatString: $#,##0.00;-$#,##0.00;$0.00
+		displayFolder: 04 Commercial Performance
+		lineageTag: 8dbe2063-3b67-4bfd-971e-8e405855362b
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Revenue Product Mix Effect' =
+			
+			VAR VolumeEffect = [Revenue Volume Effect]
+			
+			RETURN
+			    IF(NOT ISBLANK(VolumeEffect), [Revenue YoY Change] - VolumeEffect)
+		formatString: $#,##0.00;-$#,##0.00;$0.00
+		displayFolder: 04 Commercial Performance
+		lineageTag: be1920a3-70fc-40d0-b4db-0fcf4604f5b0
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Product Revenue Growth Contribution' =
+			
+			DIVIDE
+			    (
+			    [Revenue YoY Change],
+			    CALCULATE([Revenue Prior Year], ALLSELECTED(dim_product))
+			    )
+		displayFolder: 04 Commercial Performance
+		lineageTag: 3c6c365e-eec5-4b16-8368-ad7502094679
+
+		formatStringDefinition = "+0.00%;-0.00%;0.00%"
+
+	measure 'Inventory Snapshot Date' =
+			
+			DATE(2023, 10, 1)
+		formatString: yyyy-mm-dd
+		displayFolder: 05 Inventory
+		lineageTag: 81f67b38-c540-40a6-950a-9a9db944d709
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Stock on Hand' =
+			
+			SUM(fact_inventory[stock_on_hand])
+		formatString: #,##0" units on hand"
+		displayFolder: 05 Inventory
+		lineageTag: a9cee2ad-742d-46be-a7ca-2e3995255fb5
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Inventory Value' =
+			
+			SUMX
+			    (
+			    fact_inventory,
+			    fact_inventory[stock_on_hand] * RELATED(dim_product[product_cost])
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 05 Inventory
+		lineageTag: 5508159f-6e5a-4418-a02a-140162a39041
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Inventory Combinations' =
+			
+			COUNTROWS(fact_inventory)
+		formatString: #,0
+		displayFolder: 05 Inventory
+		lineageTag: 405cd93c-00d6-4b29-a116-82415b279700
+
+	measure 'Units Sold Last 30 Days' =
+			
+			VAR SnapshotDate = [Inventory Snapshot Date]
+			
+			RETURN
+			    CALCULATE
+			        (
+			        [Total Units Sold],
+			        FILTER(ALL(dim_date), dim_date[calendar_date] >= SnapshotDate - 30 && dim_date[calendar_date] < SnapshotDate)
+			        )
+		formatString: #,0
+		displayFolder: 05 Inventory
+		lineageTag: 91933a49-872e-41c9-b6cc-49da7a2cec75
+
+	measure 'Daily Sales Velocity' =
+			
+			DIVIDE([Units Sold Last 30 Days], 30)
+		displayFolder: 05 Inventory
+		lineageTag: 77fa5218-5e3e-4b15-996e-c114b9a8a42d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Days of Supply' =
+			
+			VAR ActivePairs =
+			    FILTER
+			        (
+			        SUMMARIZE(fact_inventory, dim_store[store_id], dim_product[product_id]),
+			        [Daily Sales Velocity] > 0
+			        )
+			
+			RETURN
+			    DIVIDE
+			        (
+			        SUMX(ActivePairs, [Stock on Hand]),
+			        SUMX(ActivePairs, [Daily Sales Velocity])
+			        )
+		formatString: #,0.00
+		displayFolder: 05 Inventory
+		lineageTag: 3b049744-8fb3-4052-b082-8d19d40d3997
+
+	measure 'Active Inventory Combinations' =
+			
+			VAR InventoryPairs =
+			    SUMMARIZE(fact_inventory, dim_store[store_id], dim_product[product_id])
+			
+			RETURN
+			    COALESCE(COUNTROWS(FILTER(InventoryPairs, [Daily Sales Velocity] > 0)), 0)
+		formatString: #,0
+		displayFolder: 05 Inventory
+		lineageTag: 2cc2e30f-39fb-41c5-82df-e7c1ba6ba5a0
+
+	measure 'Stockout Combinations' =
+			
+			VAR InventoryPairs = SUMMARIZE(fact_inventory, dim_store[store_id], dim_product[product_id])
+			
+			RETURN
+			    COALESCE(COUNTROWS(FILTER(InventoryPairs, [Stock on Hand] = 0 && [Daily Sales Velocity] > 0)), 0)
+		formatString: #,0
+		displayFolder: 05 Inventory
+		lineageTag: aafc1fc2-0f34-4179-bb35-3695a8a8cbc8
+
+	measure 'Stockout Rate %' =
+			
+			DIVIDE([Stockout Combinations], [Active Inventory Combinations])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 05 Inventory
+		lineageTag: d1ba7811-c26e-408d-98aa-244fb1c6ecbc
+
+	measure 'Target Days of Supply' =
+			
+			SELECTEDVALUE(
+			    'Replenishment Target 2'[Replenishment Target],
+			    30
+			)
+		formatString: 0
+		displayFolder: 05 Inventory
+		lineageTag: 4421c189-0164-4fe8-b387-913da5a4a858
+
+	measure 'Recommended Replenishment Units' =
+			
+			VAR TargetDays = [Target Days of Supply]
+			
+			RETURN
+			    SUMX
+			        (
+			        SUMMARIZE(fact_inventory, dim_store[store_id], dim_product[product_id]),
+			        VAR TargetStock = ROUNDUP([Daily Sales Velocity] * TargetDays, 0)
+			        RETURN
+			            MAX(0, TargetStock - [Stock on Hand])
+			        )
+		formatString: #,0
+		displayFolder: 05 Inventory
+		lineageTag: 6b0924df-af53-4856-92b3-2fce5c72b552
+
+	measure 'Excess Inventory Units' =
+			
+			SUMX
+			    (
+			    SUMMARIZE(fact_inventory, dim_store[store_id], dim_product[product_id]),
+			    VAR Demand = [Units Sold Last 30 Days]
+			    VAR MaximumStock = Demand * 2
+			
+			    RETURN
+			        IF(Demand > 0, MAX(0, [Stock on Hand] - MaximumStock), 0)
+			    )
+		formatString: #,0
+		displayFolder: 05 Inventory
+		lineageTag: 79cdb710-4af5-49ff-bd4b-b9757f42a163
+
+	measure 'Excess Inventory Value' =
+			
+			SUMX
+			    (
+			    SUMMARIZE(fact_inventory, dim_store[store_id], dim_product[product_id]),
+			    VAR UnitCost = CALCULATE(SELECTEDVALUE(dim_product[product_cost]))
+			
+			    RETURN
+			        [Excess Inventory Units] * UnitCost
+			    )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 05 Inventory
+		lineageTag: 38e6e2fc-e6f7-4af1-ad3e-a9823f29a0cb
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue at Risk 7D' = ```
+			
+			SUMX
+			    (
+			    SUMMARIZE(fact_inventory, dim_store[store_id], dim_product[product_id]),
+			    
+			    VAR ExpectedDemand = [Daily Sales Velocity] * 7
+			    VAR PotentialLostUnits = MAX(0, ExpectedDemand - [Stock on Hand])
+			    VAR UnitPrice = CALCULATE(SELECTEDVALUE(dim_product[product_price]))
+			
+			    RETURN
+			        PotentialLostUnits * UnitPrice
+			    )
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 05 Inventory
+		lineageTag: 1bb866eb-e697-4243-b064-f6a32690b4d4
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Inventory Status' =
+			
+			VAR Stock = [Stock on Hand]
+			VAR Velocity = [Daily Sales Velocity]
+			VAR DOS = [Days of Supply]
+			
+			RETURN
+			    IF
+			        (
+			        HASONEVALUE(dim_store[store_id]) && HASONEVALUE(dim_product[product_id]),
+			        SWITCH
+			            (
+			            TRUE(),
+			            ISBLANK(Stock), "Missing inventory",
+			            Velocity > 0 && Stock = 0, "Stockout",
+			            Velocity > 0 && DOS < 7, "Low stock",
+			            Velocity > 0 && DOS > 60, "Excess stock",
+			            Velocity > 0, "Healthy",
+			            Stock > 0, "No recent demand",
+			            "Inactive"
+			            )
+			        )
+		displayFolder: 05 Inventory
+		lineageTag: e009458f-f140-44bd-b07f-7efd8956990e
+
+	measure 'Inventory Combinations by Status' =
+			
+			VAR SelectedStatuses = VALUES('Inventory Health'[Status])
+			
+			VAR InventoryPairs = SUMMARIZE(fact_inventory, dim_store[store_id], dim_product[product_id])
+			
+			RETURN
+			    COALESCE(COUNTROWS(FILTER(InventoryPairs, [Inventory Status] IN SelectedStatuses)), 0)
+		formatString: #,0
+		displayFolder: 05 Inventory
+		lineageTag: 12d51e64-e815-4a41-9518-de46727f4fe1
+
+	measure 'Missing Active Inventory Combinations' =
+			
+			VAR SnapshotDate = [Inventory Snapshot Date]
+			
+			VAR RecentSalesPairs =
+			    CALCULATETABLE
+			        (
+			        SUMMARIZE(fact_sales, fact_sales[store_id], fact_sales[product_id]),
+			        FILTER(ALL(dim_date), dim_date[calendar_date] >= SnapshotDate - 30 && dim_date[calendar_date] < SnapshotDate)
+			        )
+			
+			VAR InventoryPairs = SUMMARIZE(fact_inventory, fact_inventory[store_id], fact_inventory[product_id])
+			
+			RETURN
+			    COALESCE(COUNTROWS(EXCEPT(RecentSalesPairs, InventoryPairs)), 0)
+		formatString: 0
+		displayFolder: 05 Inventory
+		lineageTag: 2feee6a9-63c5-4fbb-9cf2-2855a87bdb74
+
+	measure 'Revenue YoY Color' =
+			
+			SWITCH(
+			    TRUE(),
+			    [Revenue YoY %] > 0, "#16A34A",
+			    [Revenue YoY %] < 0, "#DC2626",
+			    "#64748B"
+			)
+		displayFolder: 03 Time Intelligence
+		lineageTag: da9c2bc3-17df-4830-85c1-c0c1d3dcac87
+
+	measure 'Blank Measure' = BLANK()
+		formatString: 0
+		lineageTag: dc6c14eb-2475-45d8-934d-e77d0969988d
+
+	measure 'Total Revenue tooltip' = [Total Revenue]
+		displayFolder: 01 Sales
+		lineageTag: ad30e3ab-c2d6-403d-bb9b-701a81c62631
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Units Sold tooltip' = [Total Units Sold]
+		formatString: #,0
+		displayFolder: 01 Sales
+		lineageTag: 73461be8-45a0-4035-a721-25b3c0ec8306
+
+	measure 'Revenue YoY % reference' = [Revenue YoY %]
+		displayFolder: 03 Time Intelligence
+		lineageTag: 7e4fbdb7-2ade-4ffc-ba5b-f2434c0016ac
+
+		formatStringDefinition = "+0.00% YoY (comparable period);-0.00% YoY (comparable period);0.00% YoY (comparable period)"
+
+	measure 'Revenue Bridge Value' =
+			
+			VAR PriorRevenue = [Revenue Prior Year]
+			
+			RETURN
+			    IF
+			        (
+			        PriorRevenue > 0,
+			        SWITCH
+			            (
+			            SELECTEDVALUE('Revenue Bridge'[Component]),
+			            "Prior Year Revenue", PriorRevenue,
+			            "Volume Effect", [Revenue Volume Effect],
+			            "Product Mix Effect", [Revenue Product Mix Effect]
+			            )
+			        )
+		formatString: $#,##0.00;-$#,##0.00;$0.00
+		displayFolder: 04 Commercial Performance
+		lineageTag: 17dcdfd7-0b65-447b-994d-dc54a791d494
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Average Product Revenue' =
+			
+			AVERAGEX(
+			    ALLSELECTED(dim_product[product_name]),
+			    [Total Revenue]
+			)
+		displayFolder: 04 Commercial Performance
+		lineageTag: 96a6c8a7-0a65-4c2d-8fd6-69831d53bc94
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tooltip Product Name' =
+			
+			SELECTEDVALUE(dim_product[product_name])
+		displayFolder: 00 System
+		lineageTag: 5d5af5e0-daa2-4cb1-a4a3-3460e2430bbe
+
+	measure 'Tooltip Product Category' =
+			
+			"Product Category: " &
+			SELECTEDVALUE(dim_product[product_category])
+		displayFolder: 00 System
+		lineageTag: f5bbf8f0-91dc-4a89-aaff-23d8022212e2
+
+	measure 'Product Profit Contribution Tooltip %' =
+			
+			DIVIDE([Gross Profit], CALCULATE([Gross Profit], REMOVEFILTERS(dim_product)))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 00 System
+		lineageTag: 70a7bbab-b9e9-49c2-a2f6-e1c0381dc193
+
+	measure 'Average Product Gross Margin' =
+			
+			AVERAGEX(
+			    ALLSELECTED(dim_product[product_name]),
+			    [Gross Margin %]
+			)
+		displayFolder: 04 Commercial Performance
+		lineageTag: 9964e1b7-d2ac-4d14-85a4-cd5370a6c53d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock on Hand tooltip' = [Stock on Hand]
+		formatString: #,0
+		displayFolder: 05 Inventory
+		lineageTag: 397d206d-0da1-48b1-abc1-7578a9f609de
+
+	measure 'Stockout Combinations reference' = [Stockout Combinations]
+		formatString: #,##0" stockout combinations"
+		displayFolder: 05 Inventory
+		lineageTag: d8d07c1f-bfb6-41e3-875a-b3d9625dfc3a
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Stockout Combinations tooltip' = [Stockout Combinations]
+		formatString: 0
+		displayFolder: 05 Inventory
+		lineageTag: 12f5c427-cf5c-425f-bd94-9ace6723041f
+
+	measure 'Recommended Replenishment Units reference' = [Recommended Replenishment Units]
+		formatString: " #,##0"" units to replenish"""
+		displayFolder: 05 Inventory
+		lineageTag: 98ba266d-9e3f-4560-b6fb-9e1aef11e3d6
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Recommended Replenishment Units tooltip' = [Recommended Replenishment Units]
+		formatString: #,0
+		displayFolder: 05 Inventory
+		lineageTag: ac30e89b-8f67-4aab-a1e2-b050663d1e51
+
+	column Placeholder
+		isHidden
+		formatString: 0
+		lineageTag: c3513351-7ac3-4ac1-9b90-555e6a64b3a4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", 0)
+
+	annotation PBI_Id = 7821598ee46b44b59edc0a4fd0e1f041
+

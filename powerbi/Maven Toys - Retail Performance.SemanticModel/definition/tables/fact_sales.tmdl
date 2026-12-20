@@ -1,0 +1,78 @@
+table fact_sales
+	lineageTag: 56ae8a08-801e-4351-aae1-2147bbc134aa
+
+	column sale_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0960f97e-e822-4d7c-bc5f-356c4fe0048c
+		summarizeBy: sum
+		sourceColumn: sale_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 93be96df-db53-45d4-ad74-f0cb08014ba7
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b853a612-7a4e-4ece-a14f-407227de7095
+		summarizeBy: none
+		sourceColumn: store_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8510b360-764e-4e43-adbb-4eaf699a8744
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column units
+		dataType: int64
+		formatString: 0
+		lineageTag: aa22a378-d0c4-4e85-b019-a211d8f02917
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "maven_toys_analytics", [ReturnSingleDatabase=true]),
+				    maven_toys_analytics_fact_sales = Source{[Schema="maven_toys_analytics",Item="fact_sales"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(maven_toys_analytics_fact_sales,{"maven_toys_analytics.dim_date", "maven_toys_analytics.dim_product", "maven_toys_analytics.dim_store"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

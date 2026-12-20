@@ -1,0 +1,26 @@
+table 'Replenishment Target 2'
+	lineageTag: b5b970b0-94f9-4e01-8138-d3e035bcc011
+
+	measure 'Replenishment Target Value' = SELECTEDVALUE('Replenishment Target 2'[Replenishment Target], 30)
+		formatString: 0
+		lineageTag: ef76c1d8-5955-4f72-88dd-7c447382aa29
+
+	column 'Replenishment Target'
+		formatString: 0
+		lineageTag: 8ddad6f5-311d-495b-93c1-19149e63958c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Replenishment Target 2' = calculated
+		mode: import
+		source = GENERATESERIES(7, 90, 1)
+
+	annotation PBI_Id = f3f4fcde382d4a32854539bdc40bbecb
+
